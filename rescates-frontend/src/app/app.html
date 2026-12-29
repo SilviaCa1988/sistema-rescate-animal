@@ -1,0 +1,170 @@
+<div class="app-container">
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon">🐾</span>
+      <div>
+        <h1>Rescate Animal</h1>
+        <p>Sistema de gestión de rescates</p>
+      </div>
+    </div>
+
+    <nav class="navigation">
+      <a href="#inicio">Inicio</a>
+      <a href="#registro">Registrar rescate</a>
+      <a href="#listado">Casos registrados</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section id="inicio" class="welcome">
+      <h2>Panel de control</h2>
+      <p>Bienvenido al Sistema de Rescate Animal.</p>
+      <p>Administra y consulta los casos de animales rescatados.</p>
+    </section>
+
+    <section class="statistics">
+      <article class="stat-card">
+        <span>🐶</span>
+        <h3>{{ rescates.length }}</h3>
+        <p>Rescates registrados</p>
+      </article>
+
+      <article class="stat-card">
+        <span>🩺</span>
+        <h3>{{ contarEstado('En Tratamiento') }}</h3>
+        <p>En tratamiento</p>
+      </article>
+
+      <article class="stat-card">
+        <span>🏡</span>
+        <h3>{{ contarEstado('En Adopción') }}</h3>
+        <p>En adopción</p>
+      </article>
+    </section>
+
+    <section id="registro" class="form-section">
+      <h2>{{ editando ? 'Editar rescate' : 'Registro de rescates' }}</h2>
+      <p>Información del animal rescatado</p>
+
+      <form (ngSubmit)="guardarRescate()">
+        <div class="form-group">
+          <label for="titulo">Título del rescate</label>
+          <input
+            id="titulo"
+            name="titulo"
+            type="text"
+            [(ngModel)]="rescate.titulo"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            rows="4"
+            [(ngModel)]="rescate.descripcion"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" [(ngModel)]="rescate.categoria" required>
+              <option value="">Seleccionar</option>
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Silvestre">Silvestre</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="urgencia">Urgencia</label>
+            <select id="urgencia" name="urgencia" [(ngModel)]="rescate.urgencia" required>
+              <option value="">Seleccionar</option>
+              <option value="Alta">Alta</option>
+              <option value="Media">Media</option>
+              <option value="Baja">Baja</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" [(ngModel)]="rescate.estado" required>
+            <option value="">Seleccionar</option>
+            <option value="Rescatado">Rescatado</option>
+            <option value="En Tratamiento">En Tratamiento</option>
+            <option value="En Adopción">En Adopción</option>
+            <option value="Adoptado">Adoptado</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">
+            {{ editando ? 'Actualizar rescate' : 'Registrar rescate' }}
+          </button>
+
+          <button
+            *ngIf="editando"
+            type="button"
+            class="btn-secondary"
+            (click)="limpiarFormulario()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+
+      <p class="message" *ngIf="mensaje" role="status">{{ mensaje }}</p>
+    </section>
+
+    <section id="listado" class="list-section">
+      <h2>Listado de casos</h2>
+      <p>Casos registrados en el sistema.</p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Urgencia</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let item of rescates">
+              <td>{{ item.titulo }}</td>
+              <td>{{ item.descripcion }}</td>
+              <td>{{ item.categoria }}</td>
+              <td>{{ item.urgencia }}</td>
+              <td>{{ item.estado }}</td>
+              <td>
+                <button type="button" class="btn-edit" (click)="editarRescate(item)">
+                  Editar
+                </button>
+                <button type="button" class="btn-delete" (click)="eliminarRescate(item.id)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="rescates.length === 0">
+              <td colspan="6">No hay casos registrados todavía.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Sistema de Rescate Animal - Gestión y protección animal</p>
+  </footer>
+</div>
