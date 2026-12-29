@@ -37,3 +37,21 @@ Cada registro contiene los siguientes campos:
 
 ## Pruebas realizadas
 Se realizaron pruebas de las operaciones GET, POST, PUT y DELETE, comprobando el registro, consulta, actualización y eliminación de rescates. También se verificó la validación de datos obligatorios.
+## Estructura del proyecto
+rescates-backend/
+└── src/
+    ├── main/
+    │   ├── java/com/utm/rescates backend/
+    │   │   ├── controller/
+    │   │   ├── model/
+    │   │   ├── repository/
+    │   │   └── RescatesBackendApplication.java
+    │   └── resources/
+    └── test/
+├── .gitattributes
+├── .gitignore
+├── HELP.md
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
