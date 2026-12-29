@@ -38,6 +38,8 @@ Cada registro contiene los siguientes campos:
 ## Pruebas realizadas
 Se realizaron pruebas de las operaciones GET, POST, PUT y DELETE, comprobando el registro, consulta, actualización y eliminación de rescates. También se verificó la validación de datos obligatorios.
 ## Estructura del proyecto
+```text
+
 rescates-backend/
 └── src/
     ├── main/
@@ -55,3 +57,4 @@ rescates-backend/
 ├── mvnw.cmd
 ├── pom.xml
 └── README.md
+```
